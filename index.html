@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="af">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EchoTalk — laai die app af</title>
+<meta name="description" content="EchoTalk is 'n gratis Android-boodskapp-app vir blinde en swaksiende mense. Laai die nuutste weergawe hier af.">
+<style>
+  :root {
+    --bg: #08090c;
+    --panel: #14171f;
+    --text: #ffffff;
+    --muted: #c9d1e0;
+    --accent: #ffd400;
+    --accent-text: #10131a;
+    --focus: #66e0ff;
+    --line: #3a4152;
+  }
+  * { box-sizing: border-box; }
+  html { font-size: 125%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    line-height: 1.7;
+    letter-spacing: 0.01em;
+  }
+  .wrap { max-width: 44rem; margin: 0 auto; padding: 1.5rem 1.25rem 4rem; }
+  a { color: var(--focus); }
+  a:focus-visible, button:focus-visible {
+    outline: 4px solid var(--focus);
+    outline-offset: 4px;
+    border-radius: 8px;
+  }
+  .skip {
+    position: absolute; left: -9999px; top: 0;
+    background: var(--accent); color: var(--accent-text);
+    padding: 1rem; font-weight: 700; z-index: 10;
+  }
+  .skip:focus { left: 1rem; top: 1rem; }
+  header { border-bottom: 2px solid var(--line); padding-bottom: 1rem; margin-bottom: 2rem; }
+  .topbar { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; justify-content: space-between; }
+  .brand { font-size: 2rem; font-weight: 800; margin: 0; }
+  .tagline { color: var(--muted); margin: 0.5rem 0 0; font-size: 1.1rem; }
+  .langswitch { display: flex; gap: 0.5rem; }
+  .langswitch button {
+    font: inherit; font-weight: 700;
+    background: var(--panel); color: var(--text);
+    border: 2px solid var(--line); border-radius: 10px;
+    padding: 0.6rem 1rem; cursor: pointer;
+  }
+  .langswitch button[aria-pressed="true"] {
+    background: var(--accent); color: var(--accent-text); border-color: var(--accent);
+  }
+  h2 { font-size: 1.5rem; margin: 2.5rem 0 0.75rem; }
+  p { margin: 0.75rem 0; }
+  .card {
+    background: var(--panel);
+    border: 2px solid var(--line);
+    border-radius: 16px;
+    padding: 1.5rem;
+    margin: 2rem 0;
+  }
+  .download {
+    display: block;
+    background: var(--accent);
+    color: var(--accent-text);
+    text-decoration: none;
+    font-size: 1.4rem;
+    font-weight: 800;
+    text-align: center;
+    padding: 1.4rem 1rem;
+    border-radius: 16px;
+    border: 3px solid var(--accent);
+    margin: 1rem 0;
+  }
+  .download:hover, .download:focus { background: #fff; border-color: #fff; }
+  .meta { color: var(--muted); font-size: 1rem; margin: 0.5rem 0 0; }
+  .urlbox {
+    background: #000; color: var(--text);
+    border: 2px solid var(--line); border-radius: 10px;
+    padding: 0.9rem; margin: 1rem 0 0;
+    font-family: ui-monospace, "Courier New", monospace;
+    font-size: 0.95rem;
+    word-break: break-all;
+    user-select: all;
+  }
+  ol, ul { padding-left: 1.5rem; }
+  li { margin: 0.6rem 0; }
+  .secondary {
+    font: inherit; font-weight: 700;
+    background: transparent; color: var(--text);
+    border: 2px solid var(--line); border-radius: 10px;
+    padding: 0.8rem 1.1rem; cursor: pointer;
+  }
+  .secondary:hover { border-color: var(--accent); color: var(--accent); }
+  .status { color: var(--accent); font-weight: 700; min-height: 1.5rem; }
+  footer { border-top: 2px solid var(--line); margin-top: 3rem; padding-top: 1rem; color: var(--muted); font-size: 1rem; }
+  [hidden] { display: none !important; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#hoof">Gaan reguit na die hoofinhoud</a>
+
+<div class="wrap">
+  <header>
+    <div class="topbar">
+      <h1 class="brand">EchoTalk</h1>
+      <div class="langswitch" role="group" aria-label="Kies taal">
+        <button type="button" id="btn-af" aria-pressed="true" lang="af">Afrikaans</button>
+        <button type="button" id="btn-en" aria-pressed="false" lang="en">English</button>
+      </div>
+    </div>
+    <p class="tagline" id="tagline">'n Gratis Android-boodskapp-app vir blinde en swaksiende mense.</p>
+  </header>
+
+  <main id="hoof">
+    <div class="card">
+      <h2 id="dl-heading">Laai die app af</h2>
+      <a class="download"
+         id="download"
+         href="https://github.com/avanderberg48-collab/AccessiChat-WebApp-APK/releases/download/echotalk-v8/EchoTalk_v8_signed.apk"
+         aria-describedby="dl-meta">
+        Laai EchoTalk af — 25 megagreep
+      </a>
+      <p class="meta" id="dl-meta">Weergawe 8.0.0, 2 Desember 2026. Werk op Android 5 tot Android 16.</p>
+      <div class="urlbox" id="dl-url" lang="en">https://github.com/avanderberg48-collab/AccessiChat-WebApp-APK/releases/download/echotalk-v8/EchoTalk_v8_signed.apk</div>
+      <p class="status" id="copy-status" role="status" aria-live="polite"></p>
+      <button type="button" class="secondary" id="copy-btn">Kopieer die aflaai-skakel</button>
+    </div>
+
+    <section aria-labelledby="wat-heading">
+      <h2 id="wat-heading">Wat die app doen</h2>
+      <ul id="features">
+        <li>Boodskappe stuur en ontvang, met kitsaflewering.</li>
+        <li>Stemnotas opneem en terugspeel.</li>
+        <li>Stemoproepe van foon tot foon oor data.</li>
+        <li>Groepe maak, mense bysit en uitsit.</li>
+        <li>Kontakte, gunstelinge, stil en blokkeer.</li>
+        <li>Notas wat op jou foon bly as die verbinding val.</li>
+        <li>Speletjies met klank en trilling wat jy kan speel sonder om te kyk.</li>
+        <li>Sakrekenaar, dikteerblad, oggend-briefing en 'n opnemer.</li>
+        <li>Alles werk met TalkBack, groot knoppies en stem-terugvoer.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="installeer-heading">
+      <h2 id="installeer-heading">Hoe om dit te installeer</h2>
+      <ol id="steps">
+        <li>Tik op die groot geel knoppie om die app af te laai.</li>
+        <li>Maak die afgelaaide lêer oop wanneer dit klaar is.</li>
+        <li>As Android vra, laat die foon toe om apps van hierdie bron te installeer.</li>
+        <li>Tik op Installeer en maak EchoTalk oop. Registreer met jou e-pos en 'n wagwoord.</li>
+      </ol>
+    </section>
+
+    <section aria-labelledby="deel-heading">
+      <h2 id="deel-heading">Deel hierdie bladsy</h2>
+      <p>Stuur hierdie skakel vir enige iemand wat die app wil hê:</p>
+      <div class="urlbox" id="page-url" lang="en">https://avanderberg48-collab.github.io/echotalk/</div>
+    </section>
+  </main>
+
+  <footer>
+    <p id="footer-text">EchoTalk is gratis. Gemaak deur Mandy vir Adriaan.</p>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var AF = {
+    tagline: "'n Gratis Android-boodskapp-app vir blinde en swaksiende mense.",
+    dlHeading: "Laai die app af",
+    download: "Laai EchoTalk af — 25 megagreep",
+    meta: "Weergawe 8.0.0, 2 Desember 2026. Werk op Android 5 tot Android 16.",
+    copyBtn: "Kopieer die aflaai-skakel",
+    copied: "Die skakel is gekopieer.",
+    copyFail: "Kopieer het nie gewerk nie. Die skakel staan hierbo en jy kan dit self merk.",
+    featuresHeading: "Wat die app doen",
+    features: [
+      "Boodskappe stuur en ontvang, met kitsaflewering.",
+      "Stemnotas opneem en terugspeel.",
+      "Stemoproepe van foon tot foon oor data.",
+      "Groepe maak, mense bysit en uitsit.",
+      "Kontakte, gunstelinge, stil en blokkeer.",
+      "Notas wat op jou foon bly as die verbinding val.",
+      "Speletjies met klank en trilling wat jy kan speel sonder om te kyk.",
+      "Sakrekenaar, dikteerblad, oggend-briefing en 'n opnemer.",
+      "Alles werk met TalkBack, groot knoppies en stem-terugvoer."
+    ],
+    stepsHeading: "Hoe om dit te installeer",
+    steps: [
+      "Tik op die groot geel knoppie om die app af te laai.",
+      "Maak die afgelaaide lêer oop wanneer dit klaar is.",
+      "As Android vra, laat die foon toe om apps van hierdie bron te installeer.",
+      "Tik op Installeer en maak EchoTalk oop. Registreer met jou e-pos en 'n wagwoord."
+    ],
+    shareHeading: "Deel hierdie bladsy",
+    shareIntro: "Stuur hierdie skakel vir enige iemand wat die app wil hê:",
+    footer: "EchoTalk is gratis. Gemaak deur Mandy vir Adriaan.",
+    skip: "Gaan reguit na die hoofinhoud"
+  };
+
+  var EN = {
+    tagline: "A free Android chat app for blind and low-vision people.",
+    dlHeading: "Download the app",
+    download: "Download EchoTalk — 25 megabytes",
+    meta: "Version 8.0.0, 2 December 2026. Works on Android 5 to Android 16.",
+    copyBtn: "Copy the download link",
+    copied: "The link is copied.",
+    copyFail: "Copying did not work. The link is above and you can select it yourself.",
+    featuresHeading: "What the app does",
+    features: [
+      "Send and receive messages, delivered instantly.",
+      "Record and play voice notes.",
+      "Phone-to-phone voice calls over data.",
+      "Create groups, add and remove people.",
+      "Contacts, favourites, mute and block.",
+      "Notes that stay on your phone when the connection drops.",
+      "Sound and vibration games you can play without looking.",
+      "Calculator, dictation pad, morning briefing and a recorder.",
+      "Everything works with TalkBack, large buttons and spoken feedback."
+    ],
+    stepsHeading: "How to install it",
+    steps: [
+      "Tap the big yellow button to download the app.",
+      "Open the downloaded file when it is finished.",
+      "If Android asks, allow the phone to install apps from this source.",
+      "Tap Install and open EchoTalk. Register with your email and a password."
+    ],
+    shareHeading: "Share this page",
+    shareIntro: "Send this link to anyone who wants the app:",
+    footer: "EchoTalk is free. Made by Mandy for Adriaan.",
+    skip: "Go straight to the main content"
+  };
+
+  var btnAf = document.getElementById("btn-af");
+  var btnEn = document.getElementById("btn-en");
+  var copyBtn = document.getElementById("copy-btn");
+  var copyStatus = document.getElementById("copy-status");
+  var downloadUrl = document.getElementById("dl-url").textContent.trim();
+
+  function fill(id, value) {
+    var el = document.getElementById(id);
+    if (el) el.textContent = value;
+  }
+
+  function apply(lang) {
+    var t = lang === "en" ? EN : AF;
+    document.documentElement.lang = lang;
+    fill("tagline", t.tagline);
+    fill("dl-heading", t.dlHeading);
+    fill("download", t.download);
+    fill("dl-meta", t.meta);
+    fill("copy-btn", t.copyBtn);
+    fill("features-heading", t.featuresHeading);
+    fill("installeer-heading", t.stepsHeading);
+    fill("deel-heading", t.shareHeading);
+    fill("footer-text", t.footer);
+    document.querySelector(".skip").textContent = t.skip;
+
+    var ul = document.getElementById("features");
+    ul.innerHTML = "";
+    t.features.forEach(function (line) {
+      var li = document.createElement("li");
+      li.textContent = line;
+      ul.appendChild(li);
+    });
+
+    var ol = document.getElementById("steps");
+    ol.innerHTML = "";
+    t.steps.forEach(function (line) {
+      var li = document.createElement("li");
+      li.textContent = line;
+      ol.appendChild(li);
+    });
+
+    var shareIntro = document.getElementById("page-url").previousElementSibling;
+    if (shareIntro) shareIntro.textContent = t.shareIntro;
+
+    btnAf.setAttribute("aria-pressed", String(lang !== "en"));
+    btnEn.setAttribute("aria-pressed", String(lang === "en"));
+    copyStatus.textContent = "";
+    try { localStorage.setItem("echotalk_lang", lang); } catch (e) {}
+  }
+
+  btnAf.addEventListener("click", function () { apply("af"); });
+  btnEn.addEventListener("click", function () { apply("en"); });
+
+  copyBtn.addEventListener("click", function () {
+    var t = document.documentElement.lang === "en" ? EN : AF;
+    function done() { copyStatus.textContent = t.copied; }
+    function failed() { copyStatus.textContent = t.copyFail; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(downloadUrl).then(done).catch(failed);
+    } else {
+      failed();
+    }
+  });
+
+  var saved = "af";
+  try { saved = localStorage.getItem("echotalk_lang") || "af"; } catch (e) {}
+  apply(saved === "en" ? "en" : "af");
+})();
+</script>
+</body>
+</html>
